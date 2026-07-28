@@ -1,0 +1,52 @@
+= Bank Beta — Customer Profile
+:doc-id: CUST-BETA-001
+:source-type: CUSTOMER_PROFILE
+:customer-scope: BETA
+:sensitivity: INTERNAL
+:classification: REFERENCE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: OPS-BETA-001, OPS-BETA-002, COMP-BETA-001
+
+== Overview
+
+Bank Beta is a mid-sized regional bank and a customer of Kavach FinTech. This document summarizes Bank Beta's deployment of Kavach OS and serves as an entry point to the customer-specific operational, workflow, and compliance documentation maintained for this account.
+
+== Purpose
+
+This document orients anyone new to the Bank Beta account — whether an implementation engineer, a support engineer picking up a ticket, or an internal reviewer — before they consult Bank Beta's operational or compliance documentation.
+
+== Scope
+
+This document covers Bank Beta's deployment profile, module usage, and operational scale at a summary level. Day-to-day procedures, workflow configuration, and compliance requirements are documented separately.
+
+== Responsibilities
+
+The Implementation team owns and maintains this document, and is responsible for keeping it current as Bank Beta's deployment evolves.
+
+== Main Content
+
+=== Deployment profile
+
+Bank Beta operates Kavach OS on a dedicated on-premise deployment, consistent with its regulatory obligations as a scheduled commercial bank. The deployment uses two of the platform's modules: ReconCore and FlowOps. Bank Beta has not onboarded PulseBoard or LinkGate at this stage of its engagement with Kavach FinTech.
+
+=== Operational scale
+
+Bank Beta processes a moderate volume of daily reconciliation activity relative to Kavach FinTech's larger customers, drawn primarily from a smaller number of settlement channels. Given this scale, Bank Beta's operations team has favoured a lean, single-tier approval structure rather than the multi-stage review arrangements used by larger accounts on the platform.
+
+=== Account structure
+
+Day-to-day platform usage at Bank Beta is organized around a straightforward Maker-Manager structure provided by FlowOps, with Checker-level users retaining oversight of the exception queue. Operational procedures for this structure are documented in Bank Beta's operations and approval workflow documentation. Binding regulatory thresholds applicable to Bank Beta are documented in Bank Beta's compliance policy addendum.
+
+== Related Systems
+
+ReconCore, FlowOps.
+
+== Related Documents
+
+* Bank Beta — Daily Reconciliation Operations (OPS-BETA-001)
+* Bank Beta — Approval Workflow Configuration (OPS-BETA-002)
+* Bank Beta — Compliance Policy Addendum (COMP-BETA-001)
+
+== References
+
+None.

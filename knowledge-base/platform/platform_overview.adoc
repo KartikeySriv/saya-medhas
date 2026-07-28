@@ -1,0 +1,59 @@
+= Kavach OS Platform Overview
+:doc-id: PLT-001
+:source-type: PLATFORM
+:customer-scope: SHARED
+:sensitivity: PUBLIC
+:classification: REFERENCE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-002, PLT-003
+
+== Overview
+
+Kavach OS is the core financial operations platform developed by Kavach FinTech Pvt. Ltd. for banks, non-banking financial companies, and other regulated financial institutions. The platform is deployed on-premise within each customer's own infrastructure and provides a modular suite of capabilities for transaction reconciliation, workflow automation, operational reporting, and system integration.
+
+== Purpose
+
+This document provides a single point of reference for anyone working with Kavach OS — whether as a platform user, an implementation engineer configuring the system for a new customer, or a support engineer troubleshooting an issue. It describes each module at a level sufficient to understand how they relate to one another, and points to module-specific documentation for operational detail.
+
+== Scope
+
+This document covers the platform's four core modules and how they interact. It does not cover customer-specific configuration, which is addressed in each customer's own operations and workflow documentation.
+
+== Responsibilities
+
+This document is owned and maintained by Product Engineering. Any change to module scope or platform architecture should be reflected here before customer-specific documentation is updated to reference it.
+
+== Main Content
+
+=== ReconCore
+
+ReconCore is the platform's reconciliation engine. It ingests transactional data, applies configurable matching rules, and identifies exceptions that require manual review. Matching logic, exception categories, and escalation triggers are described in the ReconCore Reconciliation Engine Guide.
+
+=== FlowOps
+
+FlowOps is the platform's workflow engine. It governs how exceptions and other flagged items move through an organization — typically via a maker-checker-approver chain — and allows each customer to configure their own approval hierarchy, escalation thresholds, and notification rules. Details are provided in the FlowOps Workflow Engine Guide.
+
+=== PulseBoard
+
+PulseBoard is the platform's analytics and reporting module. It surfaces operational KPIs, exception aging, and throughput metrics drawn from ReconCore and FlowOps activity. PulseBoard documentation is maintained separately and is not included in this document set.
+
+=== LinkGate
+
+LinkGate is the platform's integration and data ingestion layer. It connects Kavach OS to a customer's core banking systems, payment rails, and other upstream data sources, and is typically configured during implementation. LinkGate documentation is maintained separately and is not included in this document set.
+
+=== How the modules fit together
+
+Data enters the platform through LinkGate, is evaluated for matches and exceptions by ReconCore, and any exception requiring human judgment is routed through FlowOps according to the receiving customer's configured workflow. PulseBoard then reports on the outcomes of this cycle. Compliance and access-control policy — described separately — constrain what each module is permitted to do for a given customer and user.
+
+== Related Systems
+
+ReconCore, FlowOps, PulseBoard, LinkGate.
+
+== Related Documents
+
+* ReconCore — Reconciliation Engine Guide (PLT-002)
+* FlowOps — Workflow Engine Guide (PLT-003)
+
+== References
+
+None.

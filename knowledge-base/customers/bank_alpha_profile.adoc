@@ -1,0 +1,52 @@
+= Bank Alpha — Customer Profile
+:doc-id: CUST-ALPHA-001
+:source-type: CUSTOMER_PROFILE
+:customer-scope: ALPHA
+:sensitivity: INTERNAL
+:classification: REFERENCE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: OPS-ALPHA-001, OPS-ALPHA-002, COMP-ALPHA-001
+
+== Overview
+
+Bank Alpha is a large private-sector bank and one of Kavach FinTech's flagship customers. This document summarizes Bank Alpha's deployment of Kavach OS and serves as an entry point to the customer-specific operational, workflow, and compliance documentation maintained for this account.
+
+== Purpose
+
+This document orients anyone new to the Bank Alpha account — whether an implementation engineer, a support engineer picking up a ticket, or an internal reviewer — before they consult Bank Alpha's operational or compliance documentation.
+
+== Scope
+
+This document covers Bank Alpha's deployment profile, module usage, and operational scale at a summary level. Day-to-day procedures, workflow configuration, and compliance requirements are documented separately.
+
+== Responsibilities
+
+The Implementation team owns and maintains this document, and is responsible for keeping it current as Bank Alpha's deployment evolves.
+
+== Main Content
+
+=== Deployment profile
+
+Bank Alpha operates Kavach OS on a dedicated on-premise deployment within its own data centre, consistent with its regulatory obligations as a scheduled commercial bank. The deployment uses all four platform modules: ReconCore, FlowOps, PulseBoard, and LinkGate.
+
+=== Operational scale
+
+Bank Alpha processes a high volume of daily reconciliation activity across multiple payment rails and settlement channels, with a dedicated operations team staffed to support extended-hours coverage. Given this volume and the bank's regulatory profile, Bank Alpha's approval workflow and compliance requirements are more conservative than those of Kavach FinTech's smaller customers.
+
+=== Account structure
+
+Day-to-day platform usage at Bank Alpha is organized around the standard Maker-Checker-Manager tiers provided by FlowOps. Operational procedures for this structure are documented in Bank Alpha's operations and approval workflow documentation. Binding regulatory thresholds applicable to Bank Alpha are documented in Bank Alpha's compliance policy addendum.
+
+== Related Systems
+
+ReconCore, FlowOps, PulseBoard, LinkGate.
+
+== Related Documents
+
+* Bank Alpha — Daily Reconciliation Operations (OPS-ALPHA-001)
+* Bank Alpha — Approval Workflow Configuration (OPS-ALPHA-002)
+* Bank Alpha — Compliance Policy Addendum (COMP-ALPHA-001)
+
+== References
+
+None.

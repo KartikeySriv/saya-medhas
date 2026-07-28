@@ -1,0 +1,60 @@
+= FlowOps — Workflow Engine Guide
+:doc-id: PLT-003
+:source-type: PLATFORM
+:customer-scope: SHARED
+:sensitivity: INTERNAL
+:classification: REFERENCE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-001, PLT-002, OPS-ALPHA-002
+
+== Overview
+
+FlowOps is the workflow engine within Kavach OS. It governs how exceptions and other flagged items move through an organization, using a configurable maker-checker-approver model that each customer tailors to its own operational and regulatory requirements.
+
+== Purpose
+
+This document describes the general maker-checker-approver pattern that FlowOps implements, so that anyone reviewing a customer's specific workflow configuration understands the underlying model it builds on.
+
+== Scope
+
+This document covers the platform-level workflow model: roles, escalation stages, and how thresholds are applied. It does not define any customer's actual threshold values, approval chain membership, or escalation timelines — those are customer-specific and documented separately.
+
+== Responsibilities
+
+Product Engineering owns and maintains this document. Each customer's Implementation team is responsible for ensuring that customer-specific workflow documentation accurately reflects how FlowOps has been configured for that customer.
+
+== Main Content
+
+=== The maker-checker-approver model
+
+FlowOps organizes users into three general tiers:
+
+* *Maker* — initiates or first-handles an item, such as an operations user resolving a reconciliation exception.
+* *Checker* — reviews a Maker's action and either confirms it or escalates it further.
+* *Approver / Manager* — provides final sign-off on items that exceed a configured threshold or that a Checker has escalated.
+
+=== Configurable thresholds
+
+Each customer configures the value thresholds and conditions that determine when an item must move from Checker-level review to Manager-level approval. These thresholds are not set within FlowOps itself; they are derived from each customer's compliance and regulatory obligations and are documented in that customer's compliance policy, with the customer's operational documentation describing how the configured workflow behaves in practice.
+
+=== Escalation and notification
+
+When an item crosses a configured threshold, FlowOps automatically routes it to the appropriate approval tier and notifies the relevant users. If an item remains unresolved beyond a configured time window, FlowOps escalates it further according to the customer's configured escalation path.
+
+=== Example implementation
+
+For an example of how a customer configures FlowOps to reflect its own approval hierarchy and thresholds, see the Bank Alpha Approval Workflow Configuration document.
+
+== Related Systems
+
+ReconCore.
+
+== Related Documents
+
+* Kavach OS Platform Overview (PLT-001)
+* ReconCore — Reconciliation Engine Guide (PLT-002)
+* Bank Alpha — Approval Workflow Configuration (OPS-ALPHA-002)
+
+== References
+
+None.

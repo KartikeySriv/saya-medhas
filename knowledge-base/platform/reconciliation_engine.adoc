@@ -1,0 +1,65 @@
+= ReconCore — Reconciliation Engine Guide
+:doc-id: PLT-002
+:source-type: PLATFORM
+:customer-scope: SHARED
+:sensitivity: INTERNAL
+:classification: REFERENCE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-001, PLT-003, OPS-ALPHA-001
+
+== Overview
+
+ReconCore is the reconciliation engine within Kavach OS. It compares transactional records from two or more sources — typically a customer's core system of record and an external counterparty or payment rail — and determines which records match, which do not, and which require further investigation.
+
+== Purpose
+
+This document describes how ReconCore performs matching and how it classifies the outcome of that matching, so that operations teams and implementation engineers share a common understanding of exception states before consulting customer-specific operational procedures.
+
+== Scope
+
+This document covers ReconCore's matching logic and exception classification at the platform level. Customer-specific thresholds, review timelines, and escalation procedures are defined separately in each customer's operations documentation.
+
+== Responsibilities
+
+Product Engineering owns and maintains this document. Customer-specific operations documentation should reference this document rather than restating matching logic.
+
+== Main Content
+
+=== Matching process
+
+ReconCore ingests records from configured sources via LinkGate and applies a set of matching rules — typically based on reference number, amount, and value date — to identify corresponding entries. Matching rules are configured per customer during implementation and may be refined over time as data quality and source systems evolve.
+
+=== Exception states
+
+Every record processed by ReconCore is placed into one of the following states:
+
+* *Matched* — the record has a confirmed counterpart and requires no further action.
+* *Unmatched* — no corresponding record was found within the matching window.
+* *Partially Matched* — a probable counterpart was found, but one or more fields (typically amount) do not agree exactly.
+* *Under Review* — the record has been flagged for manual investigation, either automatically or by an operations user.
+
+=== Exceptions and downstream workflow
+
+Records that are not cleanly Matched are made available to FlowOps for routing. Depending on the transaction value and the customer's configured workflow, an exception may be resolved directly by an operations user or escalated through an approval chain before resolution is finalized. The specific thresholds and approval requirements that apply to a given customer's exceptions are governed by that customer's operational and compliance documentation, not by ReconCore configuration itself.
+
+== Procedures
+
+. A record is ingested via LinkGate and evaluated against the customer's configured matching rules.
+. If a confident match is found, the record is marked Matched and no further action is taken.
+. If no match is found within the configured window, the record is marked Unmatched and made available in the exception queue.
+. If a probable but imperfect match is found, the record is marked Partially Matched and flagged for review.
+. Any record not marked Matched is handed off to FlowOps for workflow routing.
+
+== Related Systems
+
+FlowOps, LinkGate.
+
+== Related Documents
+
+* Kavach OS Platform Overview (PLT-001)
+* FlowOps — Workflow Engine Guide (PLT-003)
+* Bank Alpha — Daily Reconciliation Operations (OPS-ALPHA-001)
+
+== References
+
+None.

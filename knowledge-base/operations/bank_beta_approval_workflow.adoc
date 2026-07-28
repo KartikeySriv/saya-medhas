@@ -1,0 +1,61 @@
+= Bank Beta — Approval Workflow Configuration
+:doc-id: OPS-BETA-002
+:source-type: CUSTOMER_OPS
+:customer-scope: BETA
+:sensitivity: INTERNAL
+:classification: PROCEDURE
+:allowed-roles: CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-003, COMP-BETA-001, OPS-BETA-001
+
+== Overview
+
+This document describes how FlowOps has been configured for Bank Beta, including the bank's single-tier approval chain and the escalation path exceptions follow once they leave the operations desk.
+
+== Purpose
+
+To give Checkers, Managers, and support staff a clear picture of how an exception moves through Bank Beta's approval chain, and where responsibility sits at each stage.
+
+== Scope
+
+This document covers the configured approval chain and threshold for Bank Beta. It does not restate FlowOps's general workflow model, which is described in the FlowOps Workflow Engine Guide, and it does not set binding regulatory thresholds — the figure below is maintained for operational configuration purposes and must remain consistent with the threshold set out in Bank Beta's compliance policy addendum, which is the authoritative source.
+
+== Responsibilities
+
+* *Checker* — retains oversight of the exception queue and may review any resolved or escalated item, but is not a required approval step in Bank Beta's current configuration.
+* *Manager* — provides final approval for every item that meets or exceeds the configured threshold.
+* *Implementation team* — responsible for keeping the FlowOps configuration for Bank Beta aligned with this document and with the compliance policy addendum.
+
+== Main Content
+
+=== Approval chain
+
+Bank Beta's FlowOps configuration implements a single-tier approval model. Exceptions are first handled by operations staff at Maker level, and any item that meets or exceeds the approval threshold is routed directly to a Manager for sign-off. Unlike more layered configurations used elsewhere on the platform, no intermediate Checker approval gate sits between the Maker and the Manager.
+
+=== Approval threshold
+
+The approval threshold for Bank Beta is ₹10,00,000 (Rupees Ten Lakh). This figure is consistent with the binding threshold set out in Bank Beta's Compliance Policy Addendum, and the two documents should be read as stating the same requirement. Implementation staff updating either document should confirm the figure still matches before publishing a change.
+
+=== Escalation path
+
+If a Manager does not act on an item within the configured service window, FlowOps automatically re-escalates it according to the platform's default escalation behaviour, described in the FlowOps Workflow Engine Guide.
+
+== Procedures
+
+. Operations staff at Maker level identify an exception that may require escalation.
+. If the transaction value meets or exceeds ₹10,00,000, the item is routed directly to the assigned Manager via FlowOps.
+. The Manager reviews the item against the threshold confirmed in Bank Beta's Compliance Policy Addendum and approves or returns it for further review.
+. Checker-level users may review the resolved item at any time as part of routine oversight.
+
+== Related Systems
+
+FlowOps.
+
+== Related Documents
+
+* FlowOps — Workflow Engine Guide (PLT-003)
+* Bank Beta — Compliance Policy Addendum (COMP-BETA-001)
+* Bank Beta — Daily Reconciliation Operations (OPS-BETA-001)
+
+== References
+
+None.

@@ -1,0 +1,56 @@
+= Bank Beta — Compliance Policy Addendum
+:doc-id: COMP-BETA-001
+:source-type: COMPLIANCE
+:customer-scope: BETA
+:sensitivity: RESTRICTED
+:classification: POLICY
+:allowed-roles: MANAGER, ADMINISTRATOR
+:related-documents: COMP-000, OPS-BETA-001, OPS-BETA-002
+
+== Overview
+
+This document sets out Bank Beta's binding compliance requirements for reconciliation exception handling on the Kavach OS platform. It supplements the Kavach OS Platform Compliance Baseline with the specific regulatory obligations applicable to Bank Beta as a scheduled commercial bank regulated by the Reserve Bank of India.
+
+== Purpose
+
+To establish, in a single authoritative document, the approval threshold and escalation requirements that Bank Beta's operations and approval workflow must comply with.
+
+== Scope
+
+This document covers the binding approval threshold for reconciliation exceptions at Bank Beta and the regulatory basis for that threshold. It does not describe day-to-day operational procedure, which is documented separately, and it does not modify the general principles set out in the Platform Compliance Baseline.
+
+== Responsibilities
+
+The Compliance function owns this document. Operations and approval workflow documentation for Bank Beta must align with the requirement set out here.
+
+== Main Content
+
+=== Binding approval threshold
+
+Any reconciliation exception raised by ReconCore for Bank Beta with a transaction value meeting or exceeding ₹10,00,000 (Rupees Ten Lakh) must receive Manager-level approval through FlowOps before it is resolved.
+
+=== Regulatory basis
+
+This threshold reflects Bank Beta's obligations as a scheduled commercial bank to maintain adequate supervisory oversight of manually resolved reconciliation exceptions, consistent with the Reserve Bank of India's guidelines on internal controls and escalation for automated transaction processing, applied in a manner proportionate to Bank Beta's operational scale.
+
+=== Consistency with operational configuration
+
+Bank Beta's Approval Workflow Configuration references this threshold directly, and the two documents are maintained to state the same figure. No separate informal review practice is maintained by Bank Beta's operations team outside of this threshold, and Compliance confirms this alignment during its periodic review of the account.
+
+=== Review and escalation
+
+Any exception approved under this threshold must be logged with the identity of the approving Manager and the basis for approval, in line with the recordkeeping principles set out in the Kavach OS Platform Compliance Baseline. Exceptions that remain unresolved beyond the escalation window defined in Bank Beta's approval workflow configuration must be escalated further rather than allowed to lapse.
+
+== Related Systems
+
+ReconCore, FlowOps.
+
+== Related Documents
+
+* Kavach OS Platform Compliance Baseline (COMP-000)
+* Bank Beta — Daily Reconciliation Operations (OPS-BETA-001)
+* Bank Beta — Approval Workflow Configuration (OPS-BETA-002)
+
+== References
+
+* Reserve Bank of India guidelines on internal controls and escalation for automated transaction processing.

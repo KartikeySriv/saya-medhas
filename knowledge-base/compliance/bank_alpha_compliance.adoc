@@ -1,0 +1,56 @@
+= Bank Alpha — Compliance Policy Addendum
+:doc-id: COMP-ALPHA-001
+:source-type: COMPLIANCE
+:customer-scope: ALPHA
+:sensitivity: RESTRICTED
+:classification: POLICY
+:allowed-roles: MANAGER, ADMINISTRATOR
+:related-documents: COMP-000, OPS-ALPHA-001, OPS-ALPHA-002
+
+== Overview
+
+This document sets out Bank Alpha's binding compliance requirements for reconciliation exception handling on the Kavach OS platform. It supplements the Kavach OS Platform Compliance Baseline with the specific regulatory obligations applicable to Bank Alpha as a scheduled commercial bank regulated by the Reserve Bank of India.
+
+== Purpose
+
+To establish, in a single authoritative document, the approval threshold and escalation requirements that Bank Alpha's operations and approval workflow must comply with, and to ensure that this requirement is applied consistently regardless of informal operational practice.
+
+== Scope
+
+This document covers the binding approval threshold for reconciliation exceptions at Bank Alpha and the regulatory basis for that threshold. It does not describe day-to-day operational procedure, which is documented separately, and it does not modify the general principles set out in the Platform Compliance Baseline.
+
+== Responsibilities
+
+The Compliance function owns this document. Operations and approval workflow documentation for Bank Alpha must align with the requirement set out here; where any operational document appears to describe a different figure, this document governs.
+
+== Main Content
+
+=== Binding approval threshold
+
+Any reconciliation exception raised by ReconCore for Bank Alpha with a transaction value exceeding ₹5,00,000 (Rupees Five Lakh) must receive Manager-level approval through FlowOps before it is resolved. This threshold applies regardless of the nature of the exception, the settlement channel involved, or any internal review practice referenced in Bank Alpha's operational documentation.
+
+=== Regulatory basis
+
+This threshold reflects Bank Alpha's obligations as a scheduled commercial bank to maintain adequate supervisory oversight of manually resolved reconciliation exceptions, consistent with the Reserve Bank of India's guidelines on internal controls and escalation for outsourced and automated transaction processing. Bank Alpha's Compliance function reviews this threshold periodically and will update this document if the applicable regulatory requirement changes.
+
+=== Precedence over operational guidance
+
+Bank Alpha's operations team has, as a matter of internal practice, historically referred to a lower figure of approximately ₹4,00,000 as an internal trigger for a second review. That figure reflects informal operational habit and predates the current version of this addendum; it is not a substitute for the requirement stated above. Where the two figures differ, the ₹5,00,000 threshold in this document is the binding requirement, and all approval workflow configuration must enforce it.
+
+=== Review and escalation
+
+Any exception approved under this threshold must be logged with the identity of the approving Manager and the basis for approval, in line with the recordkeeping principles set out in the Kavach OS Platform Compliance Baseline. Exceptions that remain unresolved beyond the escalation window defined in Bank Alpha's approval workflow configuration must be escalated further rather than allowed to lapse.
+
+== Related Systems
+
+ReconCore, FlowOps.
+
+== Related Documents
+
+* Kavach OS Platform Compliance Baseline (COMP-000)
+* Bank Alpha — Daily Reconciliation Operations (OPS-ALPHA-001)
+* Bank Alpha — Approval Workflow Configuration (OPS-ALPHA-002)
+
+== References
+
+* Reserve Bank of India guidelines on internal controls and escalation for automated transaction processing.

@@ -1,0 +1,62 @@
+= Bank Beta — Daily Reconciliation Operations
+:doc-id: OPS-BETA-001
+:source-type: CUSTOMER_OPS
+:customer-scope: BETA
+:sensitivity: INTERNAL
+:classification: PROCEDURE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-002, OPS-BETA-002, CUST-BETA-001
+
+== Overview
+
+This document describes the day-to-day process the Bank Beta operations team follows when working reconciliation exceptions raised by ReconCore. It is intended for operations staff at all levels and reflects current team practice.
+
+== Purpose
+
+To provide a consistent, repeatable process for identifying, triaging, and resolving reconciliation exceptions, so that exceptions are handled promptly and by the right person.
+
+== Scope
+
+This document covers the operational handling of exceptions from the point ReconCore raises them through to resolution or escalation. It does not define regulatory thresholds — those are set out in Bank Beta's compliance policy addendum — nor does it define the approval chain configuration, which is documented separately in the approval workflow document.
+
+== Responsibilities
+
+* *Operations team (Maker level)* — reviews the daily exception queue, performs initial investigation, and resolves straightforward exceptions.
+* *Checker-level staff* — retain visibility over the exception queue and may review resolved items, but are not a mandatory approval gate under Bank Beta's current workflow configuration.
+* *Operations Manager* — handles any item that meets or exceeds the approval threshold defined in Bank Beta's approval workflow configuration.
+
+== Main Content
+
+=== Daily exception queue
+
+Each morning, the operations team reviews the previous day's exception queue in ReconCore, sorted by age and value. Exceptions are worked in order of value first, then age, on the basis that higher-value items typically carry greater operational and reputational risk if left unresolved.
+
+=== Escalation practice
+
+Because Bank Beta's approval chain is single-tier, exceptions that meet or exceed the approval threshold are routed directly to a Manager once identified, without an intermediate Checker sign-off stage. Operations staff should refer to the Bank Beta Approval Workflow Configuration for the current approval threshold; this document does not restate that figure, so as to avoid the two documents drifting out of alignment over time.
+
+=== Common exception causes
+
+Unmatched and partially matched exceptions at Bank Beta are most commonly caused by timing differences between settlement systems and occasional reference number formatting mismatches on incoming files. Given Bank Beta's smaller number of settlement channels, these causes account for the large majority of exceptions raised, and operations staff should check for them first before treating an exception as unusual.
+
+== Procedures
+
+. Review the daily exception queue in ReconCore, sorted by value.
+. Investigate each exception for a likely cause (timing difference, formatting mismatch).
+. Where a clear cause and resolution is identified, resolve the exception directly.
+. Where the transaction value meets or exceeds the threshold defined in the Bank Beta Approval Workflow Configuration, route it directly to a Manager via FlowOps rather than resolving it at operations level.
+. Log the resolution or escalation outcome against the exception record.
+
+== Related Systems
+
+ReconCore.
+
+== Related Documents
+
+* ReconCore — Reconciliation Engine Guide (PLT-002)
+* Bank Beta — Approval Workflow Configuration (OPS-BETA-002)
+* Bank Beta — Customer Profile (CUST-BETA-001)
+
+== References
+
+None.

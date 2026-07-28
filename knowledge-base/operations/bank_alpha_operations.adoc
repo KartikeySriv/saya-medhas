@@ -1,0 +1,62 @@
+= Bank Alpha — Daily Reconciliation Operations
+:doc-id: OPS-ALPHA-001
+:source-type: CUSTOMER_OPS
+:customer-scope: ALPHA
+:sensitivity: INTERNAL
+:classification: PROCEDURE
+:allowed-roles: MAKER, CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-002, OPS-ALPHA-002, CUST-ALPHA-001
+
+== Overview
+
+This document describes the day-to-day process the Bank Alpha operations team follows when working reconciliation exceptions raised by ReconCore. It is intended for operations staff at all levels and reflects current team practice.
+
+== Purpose
+
+To provide a consistent, repeatable process for identifying, triaging, and resolving reconciliation exceptions, so that exceptions are handled promptly and by the right person.
+
+== Scope
+
+This document covers the operational handling of exceptions from the point ReconCore raises them through to resolution or escalation. It does not define regulatory thresholds — those are set out in Bank Alpha's compliance policy addendum — nor does it define the approval chain configuration, which is documented separately in the approval workflow document.
+
+== Responsibilities
+
+* *Operations team (Maker level)* — reviews the daily exception queue, performs initial investigation, and resolves straightforward exceptions.
+* *Senior operations staff (Checker level)* — reviews Maker-resolved items above the team's internal review point and confirms or escalates them.
+* *Operations Manager* — handles items escalated by Checkers and any item requiring formal approval under FlowOps.
+
+== Main Content
+
+=== Daily exception queue
+
+Each morning, the operations team reviews the previous day's exception queue in ReconCore, sorted by age and value. Exceptions are worked in order of value first, then age, on the basis that higher-value items typically carry greater operational and reputational risk if left unresolved.
+
+=== Internal review guidance
+
+As a matter of team practice, the operations desk has historically treated unmatched transactions above approximately ₹4,00,000 as warranting a second set of eyes before the Maker's proposed resolution is finalized — even where the item has not yet crossed a formal approval threshold under FlowOps. This is an internal quality-control habit rather than a regulatory requirement, and Checkers should use judgment in applying it; it is not a substitute for the bank's formal approval thresholds, which are set out in Bank Alpha's compliance policy addendum.
+
+=== Common exception causes
+
+Unmatched and partially matched exceptions at Bank Alpha are most commonly caused by timing differences between settlement systems, reference number formatting mismatches, or same-day duplicate submissions from upstream payment rails. Operations staff should check for these causes first before treating an exception as unusual.
+
+== Procedures
+
+. Review the daily exception queue in ReconCore, sorted by value.
+. Investigate each exception for a likely cause (timing difference, formatting mismatch, duplicate submission).
+. Where a clear cause and resolution is identified, resolve the exception directly.
+. Where the item is above the team's internal review point, or the cause is unclear, route it to a Checker before finalizing resolution.
+. Where the item meets or exceeds a threshold requiring formal approval under FlowOps, route it through the configured approval workflow rather than resolving it at operations level. See the Bank Alpha Approval Workflow Configuration document for the current approval chain.
+
+== Related Systems
+
+ReconCore.
+
+== Related Documents
+
+* ReconCore — Reconciliation Engine Guide (PLT-002)
+* Bank Alpha — Approval Workflow Configuration (OPS-ALPHA-002)
+* Bank Alpha — Customer Profile (CUST-ALPHA-001)
+
+== References
+
+None.

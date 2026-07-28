@@ -1,0 +1,54 @@
+= Kavach OS — Platform Compliance Baseline
+:doc-id: COMP-000
+:source-type: COMPLIANCE
+:customer-scope: SHARED
+:sensitivity: INTERNAL
+:classification: POLICY
+:allowed-roles: MANAGER, ADMINISTRATOR
+:related-documents: COMP-ALPHA-001
+
+== Overview
+
+This document sets out the baseline compliance and monitoring principles that apply to all Kavach OS deployments, regardless of customer. It is maintained by Kavach FinTech's Compliance function and forms the foundation on which each customer's specific compliance addendum is built.
+
+== Purpose
+
+To ensure that every customer deployment of Kavach OS operates on a consistent set of baseline compliance principles, and to make clear that customer-specific regulatory obligations are addressed through customer-specific addenda rather than by modifying this baseline.
+
+== Scope
+
+This document covers general principles for transaction monitoring, exception escalation, and recordkeeping that apply across all customers. It does not set binding numeric thresholds for any individual customer — those are defined in each customer's own compliance policy addendum, which takes precedence over this baseline for matters specific to that customer.
+
+== Responsibilities
+
+The Compliance function owns and maintains this document. Customer-specific compliance addenda must not contradict the principles set out here; where a customer's regulatory obligations require a different approach, the addendum should state the customer-specific requirement explicitly rather than silently deviating from this baseline.
+
+== Main Content
+
+=== Transaction monitoring principles
+
+All customers using ReconCore for reconciliation are expected to apply a risk-based approach to exception review, under which higher-value and higher-risk exceptions receive a greater degree of scrutiny before resolution. The specific mechanism by which this is enforced — thresholds, approval tiers, escalation timelines — is configured per customer through FlowOps and documented in that customer's own operational and compliance documentation.
+
+=== Escalation and approval expectations
+
+Every customer deployment must define, in its own compliance policy addendum, a binding value threshold above which a reconciliation exception requires approval by a Manager-level user rather than being resolved by operations staff alone. This baseline document does not itself set that threshold; it establishes that one must exist and be documented, and that it must be treated as authoritative over any informal operational practice.
+
+=== Recordkeeping
+
+All exception resolutions, approvals, and escalations processed through FlowOps are logged and retained in accordance with the customer's applicable regulatory recordkeeping obligations, as set out in that customer's compliance addendum.
+
+=== Relationship to customer-specific addenda
+
+This baseline is intentionally general. Customers operating under different regulatory frameworks — for example, a scheduled commercial bank regulated by the Reserve Bank of India — must supplement it with a customer-specific addendum that states their actual binding thresholds and cites the specific regulatory basis for them. Bank Alpha's addendum is an example of this.
+
+== Related Systems
+
+ReconCore, FlowOps.
+
+== Related Documents
+
+* Bank Alpha — Compliance Policy Addendum (COMP-ALPHA-001)
+
+== References
+
+None.

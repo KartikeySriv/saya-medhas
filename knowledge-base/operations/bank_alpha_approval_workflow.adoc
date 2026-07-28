@@ -1,0 +1,63 @@
+= Bank Alpha — Approval Workflow Configuration
+:doc-id: OPS-ALPHA-002
+:source-type: CUSTOMER_OPS
+:customer-scope: ALPHA
+:sensitivity: INTERNAL
+:classification: PROCEDURE
+:allowed-roles: CHECKER, MANAGER, SUPPORT_ENGINEER, ADMINISTRATOR
+:related-documents: PLT-003, COMP-000, COMP-ALPHA-001, OPS-ALPHA-001
+
+== Overview
+
+This document describes how FlowOps has been configured for Bank Alpha, including the bank's Maker-Checker-Manager approval chain and the operational escalation path exceptions follow once they leave the operations desk.
+
+== Purpose
+
+To give Checkers, Managers, and support staff a clear picture of how an exception moves through Bank Alpha's approval chain, and where responsibility sits at each stage.
+
+== Scope
+
+This document covers the configured approval chain and escalation path for Bank Alpha. It does not restate FlowOps's general workflow model, which is described in the FlowOps Workflow Engine Guide, and it does not set binding regulatory thresholds, which are the responsibility of Bank Alpha's compliance policy addendum.
+
+== Responsibilities
+
+* *Checker* — reviews items escalated from the operations desk and either resolves them within their authority or forwards them to a Manager.
+* *Manager* — provides final approval for items that require it and is the designated escalation point for exceptions that cannot be resolved at Checker level.
+* *Implementation team* — responsible for keeping the FlowOps configuration for Bank Alpha aligned with this document.
+
+== Main Content
+
+=== Approval chain
+
+Bank Alpha's FlowOps configuration implements the standard three-tier model: exceptions are first handled by operations staff at Maker level, reviewed by a Checker where the team's internal review guidance calls for it, and escalated to a Manager for formal approval where required.
+
+=== Threshold guidance
+
+Operationally, the desk has generally worked to the understanding that items in the region of ₹4,00,000 and above warrant Checker involvement before an exception is closed out. Formal Manager-level approval, however, is governed by the bank's compliance obligations rather than by this operational threshold, and Checkers and Managers should always refer to Bank Alpha's compliance policy addendum for the binding approval requirement rather than relying on the figure above. The compliance addendum takes precedence wherever the two differ.
+
+=== Escalation path
+
+If a Checker is unable to resolve an item or determines that it requires Manager sign-off, the item is escalated within FlowOps and the assigned Manager is notified. Items pending Manager approval beyond the configured service window are automatically re-escalated per the platform's default FlowOps escalation behaviour, described in the FlowOps Workflow Engine Guide.
+
+== Procedures
+
+. Checker receives an exception escalated from operations.
+. Checker reviews the exception and the Maker's proposed resolution.
+. If the Checker can resolve the item within their authority and it does not meet a formal approval threshold, the Checker finalizes resolution.
+. If the item meets or may meet a formal approval threshold, the Checker escalates to the assigned Manager via FlowOps.
+. The Manager reviews the item against the binding threshold set out in Bank Alpha's compliance policy addendum and approves or returns it for further review.
+
+== Related Systems
+
+FlowOps.
+
+== Related Documents
+
+* FlowOps — Workflow Engine Guide (PLT-003)
+* Kavach OS Platform Compliance Baseline (COMP-000)
+* Bank Alpha — Compliance Policy Addendum (COMP-ALPHA-001)
+* Bank Alpha — Daily Reconciliation Operations (OPS-ALPHA-001)
+
+== References
+
+None.
