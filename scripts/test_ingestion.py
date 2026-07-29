@@ -4,6 +4,7 @@ from app.ingestion.loader import KnowledgeBaseLoader
 from app.ingestion.parser import AsciiDocParser
 from app.ingestion.metadata_validator import MetadataValidator
 from app.ingestion.chunker import ChunkingService
+from app.embeddings.embedding_service import EmbeddingService
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
     parser = AsciiDocParser()
     validator = MetadataValidator()
     chunker = ChunkingService()
+    embedding_service = EmbeddingService()
 
     # Discover all .adoc files
     files = loader.discover_documents()
@@ -28,6 +30,7 @@ def main():
     parsed_documents = []
 
     total_chunks = 0
+    total_embeddings = 0
 
     # First pass: parse all documents to collect IDs
     for file_path in files:
@@ -35,7 +38,7 @@ def main():
         parsed_documents.append((file_path, parsed))
         all_document_ids.add(parsed.metadata.document_id)
 
-    # Second pass: validate and chunk each document
+    # Second pass: validate, chunk, and embed each document
     for file_path, parsed in parsed_documents:
         print("\n" + "-" * 60)
         print(f"File: {file_path.name}")
@@ -63,26 +66,27 @@ def main():
         # Chunk the document
         chunks = chunker.chunk_document(parsed)
 
-        print(f"\nChunks Created: {len(chunks)}")
-        total_chunks += len(chunks)
+        print(f"\nChunks: {len(chunks)}")
 
+        # Generate embeddings for chunks
         if chunks:
-            print("\nFirst Chunk Details:")
-            print(f"  Chunk ID: {chunks[0].chunk_id}")
-            print(f"  Chunk Index: {chunks[0].chunk_index}")
-            print(f"  Section Title: {chunks[0].section_title}")
-            print(f"  Heading Level: {chunks[0].heading_level}")
-            print(f"  Token Count: {chunks[0].token_count}")
-            print(f"  Metadata (inherited from document):")
-            print(f"    Document ID: {chunks[0].metadata.document_id}")
-            print(f"    Customer Scope: {chunks[0].metadata.customer_scope}")
-            print(f"    Sensitivity: {chunks[0].metadata.sensitivity}")
-
+            embedded_chunks = embedding_service.embed_chunks(chunks)
+            print(f"Embeddings Generated: {len(embedded_chunks)}")
+            
+            if embedded_chunks:
+                print(f"Embedding Dimension: {len(embedded_chunks[0].embedding)}")
+            
+            total_chunks += len(chunks)
+            total_embeddings += len(embedded_chunks)
+        
     print("\n" + "=" * 70)
-    print(f"TOTAL DOCUMENTS: {len(files)}")
-    print(f"TOTAL CHUNKS: {total_chunks}")
+    print("SUMMARY")
     print("=" * 70)
-
+    print(f"Documents: {len(files)}")
+    print(f"Chunks: {total_chunks}")
+    print(f"Embeddings: {total_embeddings}")
+    print(f"Embedding Dimension: 384")
+    print("=" * 70)
 
 if __name__ == "__main__":
     main()
