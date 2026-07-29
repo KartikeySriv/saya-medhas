@@ -5,6 +5,8 @@ from app.ingestion.parser import AsciiDocParser
 from app.ingestion.metadata_validator import MetadataValidator
 from app.ingestion.chunker import ChunkingService
 from app.embeddings.embedding_service import EmbeddingService
+from app.database.database import create_tables, SessionLocal
+from app.database.repository import EnterpriseKnowledgeRepository
 
 
 def main():
@@ -19,6 +21,12 @@ def main():
     validator = MetadataValidator()
     chunker = ChunkingService()
     embedding_service = EmbeddingService()
+
+    # Initialize database
+    print("\nInitializing database...")
+    create_tables()
+    db = SessionLocal()
+    repository = EnterpriseKnowledgeRepository(db)
 
     # Discover all .adoc files
     files = loader.discover_documents()
@@ -38,7 +46,7 @@ def main():
         parsed_documents.append((file_path, parsed))
         all_document_ids.add(parsed.metadata.document_id)
 
-    # Second pass: validate, chunk, and embed each document
+    # Second pass: validate, chunk, embed, and persist each document
     for file_path, parsed in parsed_documents:
         print("\n" + "-" * 60)
         print(f"File: {file_path.name}")
@@ -76,17 +84,24 @@ def main():
             if embedded_chunks:
                 print(f"Embedding Dimension: {len(embedded_chunks[0].embedding)}")
             
+            # Persist to PostgreSQL
+            repository.save_document_with_chunks(parsed, embedded_chunks, str(file_path))
+            print(f"Stored: 1 document, {len(embedded_chunks)} chunks")
+            
             total_chunks += len(chunks)
             total_embeddings += len(embedded_chunks)
-        
+
+    # Verify counts
     print("\n" + "=" * 70)
-    print("SUMMARY")
+    print("DATABASE SUMMARY")
     print("=" * 70)
-    print(f"Documents: {len(files)}")
-    print(f"Chunks: {total_chunks}")
-    print(f"Embeddings: {total_embeddings}")
-    print(f"Embedding Dimension: 384")
+    print(f"Documents Stored : {repository.count_documents()}")
+    print(f"Chunks Stored : {repository.count_chunks()}")
+    print(f"Embedding Dimension : 384")
     print("=" * 70)
+
+    # Close database session
+    db.close()
 
 if __name__ == "__main__":
     main()
