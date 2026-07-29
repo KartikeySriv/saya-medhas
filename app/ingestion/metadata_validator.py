@@ -16,9 +16,9 @@ class SourceType(str, Enum):
     """Allowed source types for documents."""
 
     PLATFORM = "PLATFORM"
-    CUSTOMER = "CUSTOMER"
-    OPERATIONS = "OPERATIONS"
     COMPLIANCE = "COMPLIANCE"
+    CUSTOMER_PROFILE = "CUSTOMER_PROFILE"
+    CUSTOMER_OPS = "CUSTOMER_OPS"
 
 
 class Classification(str, Enum):
@@ -32,10 +32,9 @@ class Classification(str, Enum):
 class CustomerScope(str, Enum):
     """Allowed customer scope values for documents."""
 
-    PLATFORM = "PLATFORM"
     SHARED = "SHARED"
-    BANK_ALPHA = "BANK_ALPHA"
-    BANK_BETA = "BANK_BETA"
+    ALPHA = "ALPHA"
+    BETA = "BETA"
 
 
 class Sensitivity(str, Enum):
@@ -43,7 +42,7 @@ class Sensitivity(str, Enum):
 
     PUBLIC = "PUBLIC"
     INTERNAL = "INTERNAL"
-    CONFIDENTIAL = "CONFIDENTIAL"
+    RESTRICTED = "RESTRICTED"
 
 
 class InvalidMetadataValueError(Exception):

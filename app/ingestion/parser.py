@@ -107,7 +107,15 @@ class AsciiDocParser:
         for i, line in enumerate(lines):
             stripped = line.strip()
             
-            # Skip the title line (starts with =)
+            # Extract title from AsciiDoc heading line (starts with =)
+            if stripped.startswith("=") and not stripped.startswith("=="):
+                # This is a level 1 heading (= Title), extract as title
+                title = stripped.lstrip("=").strip()
+                if title:
+                    metadata_dict["title"] = title
+                continue
+            
+            # Skip other heading lines (==, ===)
             if stripped.startswith("="):
                 continue
             

@@ -256,8 +256,8 @@ class TestMetadataValidator:
                     document_id="DOC-002",
                     title="Doc 2",
                     source_type="COMPLIANCE",
-                    customer_scope="BANK_ALPHA",
-                    sensitivity="CONFIDENTIAL",
+                    customer_scope="ALPHA",
+                    sensitivity="RESTRICTED",
                     classification="POLICY",
                 ),
                 body="Body 2",
@@ -338,19 +338,18 @@ class TestMetadataValidator:
     def test_enum_values(self):
         """Test that enum classes have correct values."""
         assert SourceType.PLATFORM.value == "PLATFORM"
-        assert SourceType.CUSTOMER.value == "CUSTOMER"
-        assert SourceType.OPERATIONS.value == "OPERATIONS"
         assert SourceType.COMPLIANCE.value == "COMPLIANCE"
+        assert SourceType.CUSTOMER_PROFILE.value == "CUSTOMER_PROFILE"
+        assert SourceType.CUSTOMER_OPS.value == "CUSTOMER_OPS"
 
         assert Classification.REFERENCE.value == "REFERENCE"
         assert Classification.PROCEDURE.value == "PROCEDURE"
         assert Classification.POLICY.value == "POLICY"
 
-        assert CustomerScope.PLATFORM.value == "PLATFORM"
         assert CustomerScope.SHARED.value == "SHARED"
-        assert CustomerScope.BANK_ALPHA.value == "BANK_ALPHA"
-        assert CustomerScope.BANK_BETA.value == "BANK_BETA"
+        assert CustomerScope.ALPHA.value == "ALPHA"
+        assert CustomerScope.BETA.value == "BETA"
 
         assert Sensitivity.PUBLIC.value == "PUBLIC"
         assert Sensitivity.INTERNAL.value == "INTERNAL"
-        assert Sensitivity.CONFIDENTIAL.value == "CONFIDENTIAL"
+        assert Sensitivity.RESTRICTED.value == "RESTRICTED"
