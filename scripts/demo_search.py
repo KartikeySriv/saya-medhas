@@ -16,7 +16,7 @@ def print_result(result):
     print(f"Classification    : {result.document_classification}")
     print(f"Sensitivity       : {result.document_sensitivity}")
     print("-" * 70)
-    print(result.chunk_text[:350])
+    print(result.chunk_text)
     print("=" * 70)
 
 
