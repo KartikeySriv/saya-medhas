@@ -7,6 +7,7 @@ from app.ingestion.chunker import ChunkingService
 from app.embeddings.embedding_service import EmbeddingService
 from app.database.database import create_tables, SessionLocal
 from app.database.repository import EnterpriseKnowledgeRepository
+from app.retrieval.search_service import SemanticSearchService
 
 
 def main():
@@ -99,6 +100,53 @@ def main():
     print(f"Chunks Stored : {repository.count_chunks()}")
     print(f"Embedding Dimension : 384")
     print("=" * 70)
+
+    # Semantic Search Demonstration
+    print("\n" + "=" * 70)
+    print("SEMANTIC SEARCH DEMONSTRATION")
+    print("=" * 70)
+    
+    search_service = SemanticSearchService(db, embedding_service)
+    
+    example_queries = [
+        "What is the approval threshold for Bank Alpha?",
+        "How does reconciliation work?",    
+        "Workflow configuration",
+        "Compliance policy",
+    ]
+    
+    for query in example_queries:
+        print(f"\nQuery: \"{query}\"")
+        print("=" * 60)
+        
+        try:
+            results = search_service.search(query, top_k=3)
+            
+            if results:
+                for result in results:
+                    print("\n" + "=" * 54)
+                    print(f"\nRank: {result.rank}")
+                    print(f"\nDocument:")
+                    print(f"{result.document_id}")
+                    print(f"\nDocument Title:")
+                    print(f"{result.document_title}")
+                    print(f"\nSection:")
+                    print(f"{result.section_title}")
+                    print(f"\nSimilarity:")
+                    print(f"{result.similarity_score:.4f}")
+                    print(f"\nCustomer Scope:")
+                    print(f"{result.document_customer_scope}")
+                    print(f"\nClassification:")
+                    print(f"{result.document_classification}")
+                    print(f"\nChunk:")
+                    print(f"\n<{result.chunk_text[:200]}...>")
+                    print("\n" + "-" * 54)
+            else:
+                print("No results found.")
+        except Exception as e:
+            print(f"Search failed: {e}")
+    
+    print("\n" + "=" * 70)
 
     # Close database session
     db.close()
